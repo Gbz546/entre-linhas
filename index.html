@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Entre Linhas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  background: #0e1116;
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+#app {
+  max-width: 420px;
+  margin: auto;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  padding: 15px;
+  background: #151a21;
+  text-align: center;
+  font-weight: bold;
+}
+#chat {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+.msg {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 80%;
+}
+.other {
+  background: #1f2530;
+  align-self: flex-start;
+}
+.you {
+  background: #3a6df0;
+  align-self: flex-end;
+}
+#choices {
+  padding: 10px;
+  background: #151a21;
+}
+button {
+  width: 100%;
+  margin: 5px 0;
+  padding: 12px;
+  background: #1f2530;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+}
+button:hover {
+  background: #2b3240;
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header>Mensagem desconhecida</header>
+  <div id="chat"></div>
+  <div id="choices"></div>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const choicesDiv = document.getElementById("choices");
+
+function addMsg(text, type) {
+  const div = document.createElement("div");
+  div.className = "msg " + type;
+  div.innerText = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function clearChoices() {
+  choicesDiv.innerHTML = "";
+}
+
+function choice(text, action) {
+  const btn = document.createElement("button");
+  btn.innerText = text;
+  btn.onclick = action;
+  choicesDiv.appendChild(btn);
+}
+
+function start() {
+  addMsg("…", "other");
+  setTimeout(() => {
+    addMsg("Essa mensagem nunca foi enviada.", "other");
+  }, 800);
+
+  setTimeout(() => {
+    addMsg("Eu apaguei porque achei que você não ia se importar.", "other");
+  }, 1600);
+
+  setTimeout(() => {
+    clearChoices();
+    choice("Quem é você?", who);
+    choice("Você mandou isso pra mim?", sent);
+    choice("Não responder", silent);
+  }, 2400);
+}
+
+function who() {
+  clearChoices();
+  addMsg("Quem é você?", "you");
+  setTimeout(() => {
+    addMsg("Alguém que devia ter falado antes.", "other");
+    addMsg("Agora talvez seja tarde.", "other");
+    next();
+  }, 1000);
+}
+
+function sent() {
+  clearChoices();
+  addMsg("Você mandou isso pra mim?", "you");
+  setTimeout(() => {
+    addMsg("Não exatamente.", "other");
+    addMsg("Mas era pra você ter lido.", "other");
+    next();
+  }, 1000);
+}
+
+function silent() {
+  clearChoices();
+  setTimeout(() => {
+    addMsg("…", "other");
+    addMsg("O silêncio também é uma resposta.", "other");
+    next();
+  }, 1200);
+}
+
+function next() {
+  setTimeout(() => {
+    clearChoices();
+    choice("Continuar lendo", () => {
+      clearChoices();
+      addMsg("Capítulo 1 concluído.", "other");
+      addMsg("Algumas mensagens nunca chegam.", "other");
+    });
+  }, 1000);
+}
+
+start();
+</script>
+
+</body>
+</html>
